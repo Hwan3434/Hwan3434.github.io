@@ -122,15 +122,19 @@ body { min-height: 100vh; }
 .col-side > .post-list { grid-area: 2 / 1; }
 /* 목차(.toc)처럼 내비게이션 아래에 붙어 따라오고, 화면보다 길면 이 안에서만 스크롤한다.
    위 여백은 masthead 윗 여백과 같아 제목 첫 줄 높이에서 시작한다.
-   스크롤 영역이 포커스 링을 자르지 않게 사방 space-1 여유를 두고 margin 으로 되돌린다 */
+   스크롤 영역이 포커스 링을 자르지 않게 사방 space-1 여유를 두고 margin 으로 되돌린다.
+   포커스로 칩이 스크롤되어 들어올 때도 링이 끝에 붙어 잘리지 않게 scroll-padding 을 같은 값으로 둔다.
+   스크롤바는 숨긴다. 클래식 스크롤바가 200px 열에서 폭을 먹으면 칩이 더 줄바꿈해 길어지고,
+   그 때문에 내용이 다 들어가는 높이에서도 스크롤바가 남는다 (좁은 화면의 태그 줄과 같은 방식) */
 .list-side {
   grid-area: 1 / 2 / span 2;
   position: sticky; top: var(--space-9);
   margin: calc(var(--space-8) - var(--space-1)) calc(-1 * var(--space-1)) 0;
   padding: var(--space-1);
   max-height: calc(100vh - var(--space-9) - var(--space-6));
-  overflow-y: auto;
+  overflow-y: auto; scroll-padding: var(--space-1); scrollbar-width: none;
 }
+.list-side::-webkit-scrollbar { display: none; }
 .filterbar { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .post-list { display: flex; flex-direction: column; padding-bottom: var(--space-8); }
 .post-row { position: relative; display: grid; gap: var(--space-2); padding: var(--space-5) 0; border-top: 1px solid var(--border-subtle); }

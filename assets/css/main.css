@@ -111,7 +111,34 @@ body { min-height: 100vh; }
 .lede { margin-top: var(--space-5); font-size: 18px; line-height: 30px; color: var(--ink-muted); }
 
 /* 글 목록 */
-.filterbar { display: flex; flex-wrap: wrap; gap: var(--space-2); padding-bottom: var(--space-7); }
+/* 테크 목록은 데스크톱에서 태그 필터를 오른쪽 열에 둔다. 폭과 열은 글 상세의 .article, .article-grid 와 같다.
+   남는 높이는 목록 행이 받아, 태그로 걸러 목록이 짧아져도 제목과 목록 사이가 벌어지지 않는다 */
+.col-side {
+  max-width: calc(var(--prose-max) + 200px + var(--space-8) + 2 * var(--space-page));
+  display: grid; grid-template-columns: minmax(0, var(--prose-max)) 200px; grid-template-rows: auto 1fr;
+  column-gap: var(--space-8); align-items: start;
+}
+.col-side > .masthead { grid-area: 1 / 1; }
+.col-side > .post-list { grid-area: 2 / 1; }
+/* 목차(.toc)처럼 내비게이션 아래에 붙어 따라오고, 화면보다 길면 이 안에서만 스크롤한다.
+   최대 높이는 창 높이에서 붙는 위치(space-9)와 바닥글 높이(위아래 padding space-6, 아이콘 버튼 40px, 윗선 1px)를 뺀 값이다.
+   사이드바가 본문 영역보다 길 만큼 차면 페이지 끝에서 영역 끝에 밀려 올라가는데,
+   바닥글 높이만큼 짧게 두면 페이지 끝에서도 붙는 위치 아래로 밀려 올라가지 않는다.
+   위 여백은 masthead 윗 여백과 같아 제목 첫 줄 높이에서 시작한다.
+   스크롤 영역이 포커스 링을 자르지 않게 사방 space-1 여유를 두고 margin 으로 되돌린다.
+   포커스로 칩이 스크롤되어 들어올 때도 링이 끝에 붙어 잘리지 않게 scroll-padding 을 같은 값으로 둔다.
+   스크롤바는 숨긴다. 클래식 스크롤바가 200px 열에서 폭을 먹으면 칩이 더 줄바꿈해 길어지고,
+   그 때문에 내용이 다 들어가는 높이에서도 스크롤바가 남는다 (좁은 화면의 태그 줄과 같은 방식) */
+.list-side {
+  grid-area: 1 / 2 / span 2;
+  position: sticky; top: var(--space-9);
+  margin: calc(var(--space-8) - var(--space-1)) calc(-1 * var(--space-1)) 0;
+  padding: var(--space-1);
+  max-height: calc(100vh - var(--space-9) - (2 * var(--space-6) + 40px + 1px));
+  overflow-y: auto; scroll-padding: var(--space-1); scrollbar-width: none;
+}
+.list-side::-webkit-scrollbar { display: none; }
+.filterbar { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .post-list { display: flex; flex-direction: column; padding-bottom: var(--space-8); }
 .post-row { position: relative; display: grid; gap: var(--space-2); padding: var(--space-5) 0; border-top: 1px solid var(--border-subtle); }
 .post-row:last-of-type { border-bottom: 1px solid var(--border-subtle); }
@@ -318,6 +345,11 @@ a.series-item:focus-visible { outline-offset: calc(-1 * var(--focus-ring-width))
 @media (max-width: 900px) {
   .article-grid { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
+  /* 테크 목록은 한 열로 돌아가 제목, 태그, 목록 순으로 쌓인다 */
+  .col-side { display: block; max-width: calc(var(--prose-max) + 2 * var(--space-page)); }
+  .list-side { position: static; margin: 0; padding: 0; max-height: none; overflow: visible; }
+  .list-side .toc-title { display: none; }
+  .filterbar { padding-bottom: var(--space-7); }
 }
 
 /* 좁은 화면 (breakpoint-sm 600) */

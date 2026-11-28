@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="page-enter">
-  <div class="col">
+  <div class="col col-side">
     {% assign current_lang = page.lang | default: "ko" %}
     {% assign t_home = site.data[current_lang].home %}
     <header class="masthead masthead-home">
@@ -10,6 +10,7 @@ layout: default
       <p class="lede">{{ t_home.desc }}</p>
     </header>
 
+    {%- comment -%} 데스크톱에서는 오른쪽 열, 900px 이하에서는 제목과 목록 사이에 놓인다. 그래서 DOM 순서는 제목, aside, 목록이다. {%- endcomment -%}
     {% assign all_tags = "" | split: "" %}
     {% for post in site.posts %}
       {% assign post_lang = post.lang | default: "ko" %}
@@ -21,12 +22,15 @@ layout: default
         {% endunless %}
       {% endfor %}
     {% endfor %}
-    <div class="filterbar" role="group" aria-label="{{ t_home.filter }}">
-      <button type="button" class="tag tag-active" data-tag="all" aria-pressed="true" onclick="filterTag('all', this)">{{ t_home.all }}</button>
-      {% for tag in all_tags %}
-      <button type="button" class="tag" data-tag="{{ tag }}" aria-pressed="false" onclick="filterTag('{{ tag }}', this)">{{ tag }}</button>
-      {% endfor %}
-    </div>
+    <aside class="list-side">
+      <p class="toc-title">{{ t_home.filter }}</p>
+      <div class="filterbar" role="group" aria-label="{{ t_home.filter }}">
+        <button type="button" class="tag tag-active" data-tag="all" aria-pressed="true" onclick="filterTag('all', this)">{{ t_home.all }}</button>
+        {% for tag in all_tags %}
+        <button type="button" class="tag" data-tag="{{ tag }}" aria-pressed="false" onclick="filterTag('{{ tag }}', this)">{{ tag }}</button>
+        {% endfor %}
+      </div>
+    </aside>
 
     {% assign featured_post = nil %}
     {% for post in site.posts %}
@@ -74,7 +78,7 @@ layout: default
     document.getElementById('empty-state').hidden = visibleCount !== 0;
   }
 
-  // 글 줄 안의 태그를 누르면 위 필터의 같은 태그를 고른다.
+  // 글 줄 안의 태그를 누르면 태그 필터의 같은 태그를 고른다.
   // 언어 전환이 본문을 갈아 끼워도 남도록 document 에 건다.
   document.addEventListener('click', e => {
     const chip = e.target.closest('.pr-tags .tag');

@@ -28,7 +28,7 @@
 필수 키: `title`, `description`, `date`, `categories`, `tags`.
 
 - `description`: 한 문장. 목록과 검색 결과에 보인다. 120자 안팎을 권장한다(길이는 검사하지 않는다).
-- `date`: `YYYY-MM-DD HH:MM:SS +0900`. 파일명 날짜와 같아야 한다.
+- `date`: `YYYY-MM-DD HH:MM:SS +0900`. 파일명 날짜와 같아야 하고, 지금보다 미래면 안 된다(Jekyll 이 미래 글을 내지 않는다).
 - `categories`
   - 기술·철학은 `[대분류, 세부]` 두 개다. 대분류는 영문 소문자다(예: `[android, compose]`, `[flutter, 트러블슈팅]`).
   - 철학은 대분류가 반드시 `philosophy`다(예: `[philosophy, 에세이]`).

@@ -124,7 +124,7 @@
 ## 자동으로 만들어지는 것 (손으로 고치지 않는다)
 
 - **채용 페이지 `jobs.html`:** 레포에 없다(`.gitignore`). 배포 때 `tools/generate_job_html.py` 가 `tools/jobs.json` 과 틀 `tools/jobs_page.html` 로 만들고, 지원 이력은 Secret 으로만 받아 암호화해 넣는다. 자동 수집은 없다.
-- **뉴스(`_posts/news/`, `_posts/en/news/`):** 매일 클라우드 Claude 루틴이 `tools/ai_mobile_digest_prompt.md` 지침대로 한국어·영어판을 써서 main 에 바로 커밋한다. 뉴스 형식을 바꾸려면 그 지침 파일을 고친다.
+- **뉴스(`_posts/news/`, `_posts/en/news/`):** 매주 월요일 새벽 클라우드 Claude 루틴이 `tools/ai_mobile_digest_prompt.md` 지침대로 한국어·영어판을 써서 main 에 바로 커밋한다. 뉴스 형식을 바꾸려면 그 지침 파일을 고친다.
 
 ## GitHub Actions (`.github/workflows/`)
 

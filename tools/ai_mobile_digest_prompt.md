@@ -21,7 +21,13 @@ git fetch origin main
 git worktree add --detach .claude/worktrees/weekly-news origin/main
 ```
 
-If that folder is left over from an earlier run, remove it first with `git worktree remove --force .claude/worktrees/weekly-news`. Do all reading of earlier posts, writing, checking and committing inside it. Today's date is `TZ=Asia/Seoul date +%F`.
+If that folder is left over from an earlier run, remove it first with `git worktree remove --force .claude/worktrees/weekly-news`. Do all reading of earlier posts, writing, checking and committing inside it. A `cd` may not carry over to the next shell call, so:
+
+- Read and write files by their absolute path inside the worktree.
+- Start every shell command with `cd <absolute worktree path> &&`.
+- Before committing, check that `git rev-parse --show-toplevel` prints the worktree path.
+
+Today's date is `TZ=Asia/Seoul date +%F`.
 
 If the `mcp__aside__repl` tool is not available, publish nothing and report that.
 

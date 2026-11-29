@@ -115,14 +115,14 @@ Write the English post from the polished Korean, with `> In short:` for `> 한 �
 Front matter for both:
 
 ```yaml
-title: "Meta Muse 영국 출시와 Apple HomeView 판매 시작 (2026. 11. 30)"   # EN: "Meta Muse Arrives in the UK and Apple HomeView Goes on Sale (2026. 11. 30)"
-description: "Meta의 개인 AI 에이전트 Muse가 영국에 나왔고, Apple의 HomeView가 판매를 시작했습니다."
-date: 2026-11-30 00:00:00 +0900
+title: "<제품 A> 출시와 <회사 B> <소식> (YYYY. MM. DD)"   # EN: "<Product A> Launch and <Company B> <News> (YYYY. MM. DD)"
+description: "<TL;DR 를 줄인 한 문장>"
+date: YYYY-MM-DD 00:00:00 +0900
 categories: [news]
 tags: [AI, Weekly]
 ```
 
-The values above show the shape only. Never copy their facts into a post.
+Replace every `<...>` and `YYYY-MM-DD`.
 
 - **title**: `"<this week's topic> (YYYY. MM. DD)"`. The topic names the week's threads from the `##` headline, around 40 characters, naming the concrete products or companies rather than a theme. The date goes at the end in parentheses, with dots and spaces exactly as shown. The English post uses the same shape: `"<topic> (YYYY. MM. DD)"`.
 - **date**: today's date at `00:00:00 +0900`, whatever time the run starts. Jekyll hides a post dated later than the build, and nothing rebuilds the site until the next push.

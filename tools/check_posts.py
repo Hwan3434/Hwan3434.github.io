@@ -15,6 +15,7 @@ import urllib.parse
 import yaml
 
 ROOT = "_posts"
+KST = dt.timezone(dt.timedelta(hours=9))
 
 REQUIRED = ["title", "description", "date", "categories", "tags"]
 OPTIONAL = ["series", "series_order", "pin", "noindex", "sitemap", "toc"]
@@ -167,11 +168,16 @@ def check(path, section, is_en, posts):
     # PyYAML 은 '+0900' 시간대를 못 읽어 문자열로 넘긴다. Jekyll 은 읽는다. 그래서 글자로 본다.
     date = fm.get("date")
     if date:
-        m = re.match(r"^(\d{4})-(\d{2})-(\d{2}) \d{2}:\d{2}(?::\d{2})? \+0900$", str(date))
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})(?::(\d{2}))? \+0900$", str(date))
         if not m:
             errs.append(f"date는 'YYYY-MM-DD HH:MM:SS +0900' 형식이다: {date}")
-        elif file_date and dt.date(*map(int, m.groups())) != file_date:
-            errs.append(f"date가 파일명 날짜({file_date})와 다르다: {date}")
+        else:
+            year, month, day, hour, minute, second = (int(g or 0) for g in m.groups())
+            if file_date and dt.date(year, month, day) != file_date:
+                errs.append(f"date가 파일명 날짜({file_date})와 다르다: {date}")
+            # Jekyll 은 빌드 시점보다 미래인 글을 내지 않는다
+            if dt.datetime(year, month, day, hour, minute, second, tzinfo=KST) > dt.datetime.now(KST):
+                errs.append(f"date가 지금보다 미래다. 사이트에 나오지 않는다: {date}")
 
     cats = fm.get("categories")
     if cats is not None:

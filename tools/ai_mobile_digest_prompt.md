@@ -14,6 +14,15 @@ Goal: publish today's digest covering two pillars — **AI engineering** and **m
 
 Pick **4–6 items total**, with **at least 2 per pillar**. Prefer depth over count.
 
+### Which items are eligible
+
+An item is eligible only if both hold:
+
+- Its original page shows a publication or release date no more than 7 days before today. Drop anything whose date you cannot see.
+- No earlier digest covered it. Before picking, read the posts under `_posts/news/` dated within the last 14 days. "Covered" means the same announcement or release (same product and version), even if it was linked from a different URL. A new version listed on a release-notes page that an earlier digest linked is not covered.
+
+Among eligible items, prefer the newer and the more consequential.
+
 ### Pillar A — AI engineering
 
 Model releases and capability changes, agent/tool-use patterns, inference cost and serving, evals and benchmarks, coding agents, prompt/context engineering, notable failure analyses.
@@ -24,7 +33,19 @@ Sources: Anthropic (news + engineering blog), OpenAI, Google AI / DeepMind, Hugg
 
 Framework releases and breaking changes, new APIs, build/toolchain shifts, store policy with engineering impact, performance and app-size work, architecture writeups.
 
-Sources: Flutter blog + Dart, Android Developers Blog, Jetpack/Compose release notes, Apple Developer News, Swift.org + Swift Evolution, Kotlin blog + Kotlin Multiplatform, React Native / Expo, Toss Tech, Woowahan Tech, NAVER D2, Kakao Tech, 당근 팀블로그.
+Sources (use the listed URL when one is given):
+
+- Flutter blog + Dart: https://flutter.dev/blog
+- Android Developers Blog: https://developer.android.com/blog/latest
+- Jetpack/Compose release notes: https://developer.android.com/feeds/androidx-release-notes.xml
+- Apple Developer News and releases: https://developer.apple.com/news/ and https://developer.apple.com/news/releases/
+- Swift.org + Swift Evolution
+- Kotlin + Kotlin Multiplatform: https://kotlinlang.org/docs/releases.html and https://github.com/JetBrains/kotlin/releases
+- React Native / Expo
+- Toss Tech: https://toss.tech/rss.xml
+- Woowahan Tech: https://techblog.woowahan.com/feed
+- 당근 팀블로그: https://medium.com/feed/daangn
+- NAVER D2, Kakao Tech
 
 ### Bridge — on-device AI (optional, counts toward either pillar)
 
@@ -36,7 +57,7 @@ Stock prices, earnings, funding rounds, executive moves, and broad business news
 
 ## Search for news outside the source list
 
-After reading the listed sources, run 2–4 WebSearch queries per pillar for news from the last 24–48 hours. Example queries:
+After reading the listed sources, run 2–4 WebSearch queries per pillar for news from the last 7 days. Example queries:
 
 - Pillar A: `Claude release`, `Gemini API update`, `Hugging Face release`
 - Pillar B: `Flutter release`, `Android Studio release`, `Jetpack Compose release`, `Swift Xcode release`, `Kotlin Multiplatform release`
@@ -44,7 +65,7 @@ After reading the listed sources, run 2–4 WebSearch queries per pillar for new
 Search results are candidates only:
 
 - Open each candidate's original page with WebFetch before using it. Never take a number or version from a search result snippet.
-- Drop any result dated more than 48 hours before today, and apply the Exclusions above.
+- Keep a result only if it is eligible (see Which items are eligible), and apply the Exclusions above.
 - If any site, listed or found by search, refuses automated access (e.g. 403 from openai.com or medium.com), skip it and fill the slot from another source.
 
 ## Writing rules
@@ -101,7 +122,7 @@ Front matter for both:
 ```yaml
 title: "Google Colab CLI 출시와 Gemma 4 12B 로컬 AI (2026. 06. 07)"   # EN: "Google Colab CLI Launch and Gemma 4 12B Local AI (2026. 06. 07)"
 description: "Colab CLI로 로컬 터미널에서 원격 GPU를 쓰고, Gemma 4 12B는 16GB RAM 랩톱에서 돌아갑니다."
-date: 2026-06-07 08:00:00 +0900
+date: 2026-06-07 00:00:00 +0900
 categories: [news]
 tags: [AI, Mobile, Flutter, Android, iOS, Daily]
 ```
@@ -110,6 +131,7 @@ tags: [AI, Mobile, Flutter, Android, iOS, Daily]
   - `"Google Colab CLI 출시와 Gemma 4 12B 로컬 AI (2026. 06. 07)"`
   - `"Apple WWDC26 개발자 업데이트와 Gemini 기반 Apple AI (2026. 06. 09)"`
   - `"DiffusionGemma, Gemini Omni, NAVER의 Kubernetes LLM 서빙 최적화 (2026. 06. 14)"`
+- **date**: today's date at `00:00:00 +0900`, whatever time the run starts. Jekyll hides a post dated later than the build, and nothing rebuilds the site until the next push.
 - **description**: the TL;DR condensed into one sentence, at most 120 characters, in the post's language. Search engines show it as the result snippet. Wrap it in double quotes and escape any `"` or `\` inside it as `\"` and `\\`.
 
 The English post is a faithful rendering of the same items, not a separate selection.
@@ -119,7 +141,7 @@ The English post is a faithful rendering of the same items, not a separate selec
 Posts are published to the live blog with no human review, so a thin post is worse than no post. Create no files, commit nothing, and end with a report explaining why if either holds:
 
 - You could not fetch and verify any source today.
-- After dropping unverifiable items, either pillar has fewer than 2 items.
+- After dropping unverifiable and ineligible items, either pillar has fewer than 2 items.
 
 ## Finish
 

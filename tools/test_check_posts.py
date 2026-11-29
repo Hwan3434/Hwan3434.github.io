@@ -1,4 +1,4 @@
-"""글 검사(check_posts.py) 중 본문의 이미지·글 링크 검사 테스트.
+"""글 검사(check_posts.py) 중 본문의 이미지·글 링크 검사와 미래 date 검사 테스트.
 
 임시 폴더에 레포 모양(_config.yml, _posts, assets)을 만들고 그 안에서 check_posts.main() 을 돌린다.
 _config.yml 은 레포의 것을 그대로 복사해서, 실제 permalink 설정으로 글 주소를 맞추는지 본다.
@@ -199,6 +199,16 @@ class LinkCheckTest(unittest.TestCase):
             SENTINEL,
         ]))
         self.assertEqual(errs, [SENTINEL_ERR])
+
+    def test_future_date_fails(self):
+        self.post("Tech/2999-01-01-future.md")
+        self.post("en/tech/2999-01-01-future.md")
+        code, errs = self.check("본문.")
+        self.assertEqual(errs, [
+            f"_posts/{lang}/2999-01-01-future.md: date가 지금보다 미래다. 사이트에 나오지 않는다: 2999-01-01 10:00:00 +0900"
+            for lang in ("Tech", "en/tech")
+        ])
+        self.assertEqual(code, 1)
 
     def test_post_urls_follow_config_permalink(self):
         with open("_config.yml", encoding="utf-8") as f:

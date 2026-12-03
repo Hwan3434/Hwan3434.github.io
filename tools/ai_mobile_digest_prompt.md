@@ -131,7 +131,7 @@ Pick only videos inside the window that are about news, and read at most 6 trans
 
 ## Search for news outside the source list
 
-After reading the listed sources, run 4–8 WebSearch queries for news in the collection window, including companies without a listed feed. Example queries:
+After reading the listed sources, run at least 4 WebSearch queries for news in the collection window, including companies without a listed feed. Example queries:
 
 - `AI app launch`, `AI service launches in Korea`, `AI subscription price change`
 - `Tesla FSD update`, `smart home AI device launch`, `Galaxy AI announcement`

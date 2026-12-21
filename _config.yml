@@ -102,6 +102,9 @@ exclude:
   - docs
   - tools
   - README.md
+  # 에이전트 지침. 레포에만 두고 사이트에는 내지 않는다.
+  - CLAUDE.md
+  - AGENTS.md
   - LICENSE
   - "*.config.js"
   - package*.json

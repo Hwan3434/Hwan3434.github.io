@@ -7,5 +7,5 @@
   - 모바일 개발 (Flutter, Android, iOS)
   - 소프트웨어 아키텍처 및 철학 (DDD, Product Engineering)
   - AI 에이전트를 활용한 업무 자동화 및 생산성 향상
-  - 주간 테크 뉴스 (AI 자동 수집 및 포스팅)
-- **기술 스택:** Jekyll, Custom Theme, GitHub Pages, Google Antigravity (AI Automation)
+  - 주간 AI 및 IT 뉴스 (한국어와 영어로 자동 발행)
+- **기술 스택:** Jekyll, Custom Theme, GitHub Actions, GitHub Pages
